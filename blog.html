@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Блог | Youtalk</title>
+</head>
+<body>
+    <header class="header">
+            <div class="header__logo">
+                <img src="image/logo/logo.svg" width="51" height="36" viewBox="0 0 51 36" alt="Youtalk Logo">
+            </div>
+                <!-- Кнопка-бургер для мобильной навигации -->
+            <button class="header__burger" aria-label="Открыть меню" type="button">
+                <span class="header__burger-line"></span>
+                <span class="header__burger-line"></span>
+                <span class="header__burger-line"></span>
+                </button>
+            <nav class="header__nav" aria-label="Главное меню">
+                <ul class="header__list">
+                    <li class="header__item"><a class="header__link" href="#">О нас</a></li>
+                    <li class="header__item"><a class="header__link" href="#">Тарифы</a></li>
+                    <li class="header__item"><a class="header__link" href="#">Для бизнеса</a></li>
+                    <li class="header__item"><a class="header__link" href="#">Психологам</a></li>
+                    <li class="header__item"><a class="header__link" href="#">Сертификат</a></li>
+                    <li class="header__item has-dropdown"><a class="header__link" href="#">Материалы</a>
+                        <ul class="dropdown">
+                            <li class="dropdown__item"><a class="dropdown__link" href="#">Статьи</a></li>
+                            <li class="dropdown__item"><a class="dropdown__link" href="#">Вебинары</a></li>
+                            <li class="dropdown__item"><a class="dropdown__link" href="#">Подкасты</a></li>
+                        </ul>
+                    </li>
+                    <li class="header__item"><a class="header__link" href="#">FAQ</a></li>
+                </ul>
+            </nav>
+            <button type="button" class="header__button">Подобрать психолога</button>
+    </header>
+        <div class="layout">
+            <nav class="breadcrumbs" aria-label="Главное меню">
+                <ol>
+                    <li><a class="header__link" href="/">Главная</a></li>
+                    <li>Блог</li>
+                </ol>
+            </nav>
+        </div>
+    <main>
+        <h1 class="main__text">Блог</h1>
+        <nav class="main__blog-filter" aria-label="Фильтр по темам блога">
+            <ul class="main__blog-filter-item">
+                <li><button class="main__blog-filter-button" type="button">
+                     <img src="image/svg/smiling face.svg" alt="Смайлик" class="main__blog-filter-icon">Все</button></li>
+                <li><button class="main__blog-filter-button" type="button">Самооценка и самопринятие</button></li>
+                <li><button class="main__blog-filter-button" type="button">
+                    <img src="image/svg/unicorn.svg" alt="Иконка единорога" class="main__blog-filter-icon">Self</button></li>
+                <li><button class="main__blog-filter-button" type="button">Чувства и эмоции</button></li>
+                <li><button class="main__blog-filter-button" type="button">Тревога</button></li>
+                <li><button class="main__blog-filter-button" type="button">Упражнения</button></li>
+                <li><button class="main__blog-filter-button" type="button">Психология питания</button></li>
+                <li><button class="main__blog-filter-button" type="button">Насилие</button></li>
+                <li><button class="main__blog-filter-button" type="button">Личное здоровье</button></li>
+            </ul>
+        </nav>
+        <!-- Blog articles would go here -->
+         <section class="main__blog-articles" aria-label="Список статей блога">
+            <h2 class="main__blog-articles-visually-hidden">Список статей блога</h2>
+            <div class="main__blog-grid">
+                <!-- Individual blog article items would be placed here -->
+                 <article class="main__blog-article">
+                    <header class="main__blog-article-header">
+                        <ul class="main__blog-article-categories">
+                            <li class="main__blog-article-category">
+                                <img src="image/svg/unicorn.svg" alt="Иконка единорога" class="main__blog-article-icon">Самооценка и самопринятие</li>
+                            <li class="main__blog-article-category">
+                                <img src="image/svg/unicorn.svg" alt="Иконка единорога" class="main__blog-article-icon">Self</li>
+                        </ul>
+                        <img src="image/png/images1.png" alt="Изображение к статье" class="main__blog-article-image">
+                    </header>
+                    <h3 class="main__blog-article-title"><a class="main__blog-article-link" href="#">Эмоциональное выгорание – стадии и симптомы, методы восстановления и профилактики</a></h3>
+                    <p class="main__blog-article-author">Автор: Лиза Файнтух</p>
+                    <p class="main__blog-article-summary">Изначально термин «эмоциональное профессиональной сфере и относился...</p>
+                    <footer class="main__blog-article-footer">
+                        <time class="main__blog-article-date" datetime="2021-08-21">21.08.2021</time>
+                    </footer>
+                </article>
+                <article class="main__blog-article">
+                    <header class="main__blog-article-header">
+                        <ul class="main__blog-article-categories">
+                            <li class="main__blog-article-category">
+                                <img src="image/svg/unicorn.svg" alt="Иконка единорога" class="main__blog-article-icon">Self</li>
+                        </ul>
+                        <img src="image/png/images2.png" alt="Изображение к статье" class="main__blog-article-image">
+                    </header>
+                    <h3 class="main__blog-article-title"><a class="main__blog-article-link" href="#">Как не утонуть в тревоге и управлять своими страхами</a></h3>
+                    <p class="main__blog-article-author">Автор: Екатерина Бельтюкова</p>
+                    <p class="main__blog-article-summary">Один из самых важных навыков, которые может дать работа с психотерапевтом - умение в разных ситуациях по-разному обходиться ...</p>
+                    <footer class="main__blog-article-footer">
+                        <time class="main__blog-article-date" datetime="2021-08-11">11.08.2021</time>
+                    </footer>
+                </article>
+                <article class="main__blog-article">
+                    <header class="main__blog-article-header">
+                        <ul class="main__blog-article-categories">
+                            <li class="main__blog-article-category">
+                                <img src="image/svg/unicorn.svg" alt="Иконка единорога" class="main__blog-article-icon">Самооценка и самопринятие</li>
+                            <li class="main__blog-article-category">
+                                <img src="image/svg/unicorn.svg" alt="Иконка единорога" class="main__blog-article-icon">Психология питания</li>
+                        </ul>
+                        <img src="image/png/images3.png" alt="Изображение к статье" class="main__blog-article-image">
+                    </header>
+                    <h3 class="main__blog-article-title"><a class="main__blog-article-link" href="#">Эмоциональное выгорание – стадии и симптомы, методы восстановления и профилактики</a></h3>
+                    <p class="main__blog-article-author">Автор: Лиза Файнтух</p>
+                    <p class="main__blog-article-summary">Изначально термин «эмоциональное профессиональной сфере и относился...</p>
+                    <footer class="main__blog-article-footer">
+                        <time class="main__blog-article-date" datetime="2021-08-21">21.08.2021</time>
+                    </footer>
+                </article>
+                <article class="main__blog-article">
+                    <header class="main__blog-article-header">
+                        <ul class="main__blog-article-categories">
+                            <li class="main__blog-article-category">
+                                <img src="image/svg/unicorn.svg" alt="Иконка единорога" class="main__blog-article-icon">Self</li>
+                        </ul>
+                        <img src="image/png/images4.png" alt="Изображение к статье" class="main__blog-article-image">
+                    </header>
+                    <h3 class="main__blog-article-title"><a class="main__blog-article-link" href="#">Как не утонуть в тревоге и управлять своими страхами</a></h3>
+                    <p class="main__blog-article-author">Автор: Екатерина Бельтюкова</p>
+                    <p class="main__blog-article-summary">Один из самых важных навыков, которые может дать работа с психотерапевтом - умение в разных ситуациях по-разному обходиться ...</p>
+                    <footer class="main__blog-article-footer">
+                        <time class="main__blog-article-date" datetime="2021-08-11">11.08.2021</time>
+                    </footer>
+                </article>
+                <article class="main__blog-article">
+                    <header class="main__blog-article-header">
+                        <ul class="main__blog-article-categories">
+                            <li class="main__blog-article-category">
+                                <img src="image/svg/unicorn.svg" alt="Иконка единорога" class="main__blog-article-icon">Self</li>
+                        </ul>
+                        <img src="image/png/images5.png" alt="Изображение к статье" class="main__blog-article-image">
+                    </header>
+                    <h3 class="main__blog-article-title"><a class="main__blog-article-link" href="#">Как управлять своими эмоциями: 8 шагов</a></h3>
+                    <p class="main__blog-article-author">Автор: Екатерина Бельтюкова</p>
+                    <p class="main__blog-article-summary">Клиенты часто спрашивают, как КОНТРОЛИРОВАТЬ свои негативные эмоции. Пришло время об этом написать!</p>
+                    <footer class="main__blog-article-footer">
+                        <time class="main__blog-article-date" datetime="2021-08-07">07.08.2021</time>
+                    </footer>
+                </article>
+                <article class="main__blog-article">
+                    <header class="main__blog-article-header">
+                        <ul class="main__blog-article-categories">
+                            <li class="main__blog-article-category">
+                                <img src="image/svg/unicorn.svg" alt="Иконка единорога" class="main__blog-article-icon">Self</li>
+                        </ul>
+                        <img src="image/png/images6.png" alt="Изображение к статье" class="main__blog-article-image">
+                    </header>
+                    <h3 class="main__blog-article-title"><a class="main__blog-article-link" href="#">Эмоциональное выгорание – стадии и симптомы, методы восстановления и профилактики</a></h3>
+                    <p class="main__blog-article-author">Автор: Лиза Файнтух</p>
+                    <p class="main__blog-article-summary">Изначально термин «эмоциональное профессиональной сфере и относился...</p>
+                    <footer class="main__blog-article-footer">
+                        <time class="main__blog-article-date" datetime="2021-08-21">21.08.2021</time>
+                    </footer>
+                </article>
+                <article class="main__blog-article">
+                    <header class="main__blog-article-header">
+                        <ul class="main__blog-article-categories">
+                            <li class="main__blog-article-category">
+                                <img src="image/svg/unicorn.svg" alt="Иконка единорога" class="main__blog-article-icon">Self</li>
+                        </ul>
+                        <img src="image/png/images7.png" alt="Изображение к статье" class="main__blog-article-image">
+                    </header>
+                    <h3 class="main__blog-article-title"><a class="main__blog-article-link" href="#">Как не утонуть в тревоге и управлять своими страхами</a></h3>
+                    <p class="main__blog-article-author">Автор: Екатерина Бельтюкова</p>
+                    <p class="main__blog-article-summary">Один из самых важных навыков, которые может дать работа с психотерапевтом - умение в разных ситуациях по-разному обходиться ...</p>
+                    <footer class="main__blog-article-footer">
+                        <time class="main__blog-article-date" datetime="2021-08-11">11.08.2021</time>
+                    </footer>
+                </article>
+                <article class="main__blog-article">
+                    <header class="main__blog-article-header">
+                        <div class="main__blog-image-box">
+                            <ul class="main__blog-article-categories">
+                                <li class="main__blog-article-category">
+                                    <img src="image/svg/unicorn.svg" alt="Иконка единорога" class="main__blog-article-icon">Self</li>
+                            </ul>
+                            <img src="image/png/images8.png" alt="Изображение к статье" class="main__blog-article-image">
+                        </div>
+                    </header>
+                    <h3 class="main__blog-article-title"><a class="main__blog-article-link" href="#">Как управлять своими эмоциями: 8 шагов</a></h3>
+                    <p class="main__blog-article-author">Автор: Екатерина Бельтюкова</p>
+                    <p class="main__blog-article-summary">Клиенты часто спрашивают, как КОНТРОЛИРОВАТЬ свои негативные эмоции. Пришло время об этом написать!</p>
+                    <footer class="main__blog-article-footer">
+                        <time class="main__blog-article-date" datetime="2021-08-07">07.08.2021</time>
+                    </footer>
+                </article>
+            </div>
+            <button class="main__blog-load-more-button" type="button">Ещё</button>
+         </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__layout">
+            <nav aria-label="Дополнительное меню">
+                <ul class="main__blog-footer-menu">
+                    <li class="main__blog-footer-menu-item"><a class="main__blog-footer-menu-link" href="#">О нас</a></li>
+                    <li class="main__blog-footer-menu-item"><a class="main__blog-footer-menu-link" href="#">Тарифы</a></li>
+                    <li class="main__blog-footer-menu-item"><a class="main__blog-footer-menu-link" href="#">Для бизнеса</a></li>
+                    <li class="main__blog-footer-menu-item"><a class="main__blog-footer-menu-link" href="#">Психологам</a></li>
+                    <li class="main__blog-footer-menu-item"><a class="main__blog-footer-menu-link" href="#">FAQ</a></li>
+                    <li class="main__blog-footer-menu-item"><a class="main__blog-footer-menu-link" href="#">Блог</a></li>
+                    <li class="main__blog-footer-menu-item"><a class="main__blog-footer-menu-link" href="#">Вебинары</a></li>
+                    <li class="main__blog-footer-menu-item"><a class="main__blog-footer-menu-link" href="#">Подкаст</a></li>
+                    <li class="main__blog-footer-menu-item"><a class="main__blog-footer-menu-link" href="#">Сертификат</a></li>
+                    <li class="main__blog-footer-menu-item"><a class="main__blog-footer-menu-link" href="#">Контакты</a></li>
+                </ul>       
+            </nav>
+            <section aria-label="Подписка на новости">
+                <form class="main__blog-footer-subscribe-form">
+                    <label class="main__blog-footer-subscribe-label" for="newsletter-email">Одно письмо в неделю со свежими<br> новостями и акциями</label>
+                    <div class="main__blog-footer-subscribe-input-wrapper">
+                        <input class="main__blog-footer-subscribe-input" type="email" id="newsletter-email" name="newsletter-email" placeholder="Ваш e-mail" required>
+                        <button class="main__blog-footer-subscribe-button" type="submit"><img src="image/svg/Strela.svg" alt="Стрелка" class="main__blog-footer-subscribe-icon"></button>
+                    </div>
+                    <label class="main__blog-footer-subscribe-agreement">Подписываясь, я соглашаюсь на обработку персональных данных в соответствии с ФЗ РФ № 152-ФЗ «О персональных данных», а также с Политикой конфиденциальности
+                    </label>
+                </form>
+            </section>    
+                <!--Соцсети и партнеры-->
+                <div class="footer__social" aria-label="Youtalk в соцсетях">
+                    <div class="footer__social-header">
+                        <img src="image/svg/skolkovo.svg" alt="Участник Сколково" class="footer__social-icon-member">
+                        <p class="footer__social-title">Участник</p>
+                    </div>
+                    <ul class="footer__social-list">
+                        <li class="footer__social-item"><a class="footer__social-link" href="#"><img src="image/svg/VK.svg" alt="ВКонтакте" class="footer__social-icon"></a></li>
+                        <li class="footer__social-item"><a class="footer__social-link" href="#"><img src="image/svg/TG.svg" alt="Telegram" class="footer__social-icon"></a></li>
+                        <li class="footer__social-item"><a class="footer__social-link" href="#"><img src="image/svg/TW.svg" alt="Twitter" class="footer__social-icon"></a></li>
+                        <li class="footer__social-item"><a class="footer__social-link" href="#"><img src="image/svg/DZEN.svg" alt="Дзен" class="footer__social-icon"></a></li>
+                    </ul>
+                </div>
+        </div>
+            <img src="image/svg/Line_footer.svg" alt="Линия" class="footer__line">
+            <section class="footer__meta" aria-label="Дополнительная информация">
+                <p class="footer__meta-text"><small>© Youtalk,2018-2022</small></p>
+                <a href="#" class="footer__meta-link"><small>Юридические документы</small></a>
+                <a href="#" class="footer__meta-link"><small>Способы оплаты</small></a>
+            </section>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

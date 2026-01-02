@@ -1,0 +1,1447 @@
+/*-----------------------Пометки----------------------
+1. Cчитаю, что намного эстетичнее и аккуратнее выглядит выравнивание текста по всей ширине,
+поэтому добавила в большинстве случаев text-align: justify;+ max-width: 80ch; для 
+удобочитаемости - следовательно готовая работа будет немного отличаться от представленного макета*/
+@import url("font.css");
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;                 /* Чтобы padding и border не увеличивали размеры элементов */
+    font-family: "Montserrat", sans-serif; /* Применение шрифта Montserrat ко всему документу */
+}
+/*Добавлено фоновое изображение*/
+body {
+    background-image: url(image/png/figure4.png); /* Фоновое изображение */
+    background-repeat: no-repeat; /* Не повторять изображение */
+    background-position: right top 2480px;; /* Позиционирование: по центру горизонтально, 2480px от верха */
+    background-size: auto;  /* фоновое изображение не растягивалось и сохраняло исходные пропорции */ 
+}
+
+/*------------------HEADER-------------------*/
+.header {
+    display: flex;               /* Устанавливаем flex-контейнер для хедера */  
+    min-height: 76px;            /* Минимальная высота хедера */
+    align-items: center;        /* Выравнивание по вертикали по центру */
+    justify-content: space-between; /* Распределение пространства между элементами */
+    padding-left: clamp(20px, 8vw, 120px);  /* Адаптивный отступ слева */
+    padding-right: clamp(20px, 8vw, 120px); /* Адаптивный отступ справа */
+    border-bottom: 1px solid rgba(239, 245, 251, 1); /* Добавлена нижняя граница для хедера */
+    flex-wrap: nowrap; /* Запрещаем перенос элементов на новую строку */
+}
+.header__logo {
+    flex-shrink: 0; /* Логотип не сжимается */
+}
+.header__logo img {
+    width: clamp(35px, 5vw, 51px); /* Адаптивная ширина логотипа */
+    height: auto; /* Пропорциональная высота */
+}
+.header__nav {
+    flex: 1; /* Навигация занимает доступное пространство */
+    max-width: 704px;
+    /*текст не переносится */
+    white-space: nowrap;
+    margin-left: 51px; /* Фиксированное расстояние от логотипа - 51px */
+    margin-right: 164px; /* Фиксированное расстояние до кнопки - 164px */
+}
+.header__list {
+    margin: 0;
+    list-style: none;       /* Убираем маркеры списка */
+    display: flex;          /* Устанавливаем flex-контейнер для списка навигации */
+    flex-direction: row;    /* Устанавливаем направление флекса по горизонтали */
+    align-items: center;    /* Выравнивание по вертикали по центру */
+    gap: clamp(10px, 2vw, 30px); /* Адаптивное расстояние между элементами списка */
+    font-size: clamp(12px, 1.2vw, 14px); /* Адаптивный размер шрифта */
+    flex-wrap: nowrap; /* Запрещаем перенос пунктов меню */
+    justify-content: center; /* Центрируем пункты меню */
+}
+/*Применяем стили к ссылкам внутри списка*/
+.header__link {
+    text-decoration: none;/* убрать подчёркивание ПРИМЕЧАНИЕ: действует для ссылок*/
+    color: rgba(51, 51, 51, 1); /* Черный цвет текста ссылок*/
+    font-weight: 500;
+    line-height: 114%;
+    letter-spacing: 0.25px;
+}
+/*для Хлебной крошки - помещаем дополнительную навигационную панель и блок main в div, чтобы улучшить структуру */
+ .layout {
+    display: flex; /* устанавливаем флекс-контейнер */
+    align-items: flex-start; /* выравнивание по верхнему краю */
+    margin-top: 32px; /* отступ от хедера */
+    gap: 32px; /* расстояние между меню и контентом */
+    padding-left: clamp(20px, 8vw, 120px); /* Адаптивный отступ слева */
+}
+main {
+  flex: 1; /* это сокращённая запись для flex-grow: 1; flex-shrink: 1; flex-basis: 0%;
+   и означает, что этот элемент растягивается на всё доступное пространство внутри flex-контейнера, которое не занято другими flex-элементами.
+Если есть несколько элементов с flex: 1, они поделят оставшееся пространство между собой поровну.*/
+}
+/*Открывает правила стилей для элемента с классом .breadcrumbs (то есть для хлебных крошек)*/
+.breadcrumbs ol {
+  list-style: none; /* убираем маркеры списка */
+  display: flex; /* располагаем пункты в ряд */
+  gap: 8px; /* промежуток между пунктами */
+  padding: 0; /* убираем отступы */
+  margin: 0; /* убираем отступы */
+}
+/*Открывает правила стилей для всех элементов списка <li>, которые находятся внутри блока 
+с классом .breadcrumbs (то есть для хлебных крошек)*/
+.breadcrumbs li {
+  position: relative; /*задаёт позиционирование для вложенных элементов, необходимо, чтобы внутри данного <li> 
+  можно было размещать псевдоэлементы (::before, ::after) и позиционировать их относительно самого элемента*/
+  font-size: 15px; /* допустим, что размер шрифта 15px*/
+}
+.breadcrumbs li:not(:first-child)::before {
+  content: "›"; /* или "/" или "»" */
+  margin: 0 6px 0 0;
+  color: #aaa;
+}
+/*Для раскрывающегося раздела Материалы в панели навигации */
+.header__item {
+  position: relative;            /* чтобы .dropdown позиционировался относительно этого элемента */
+}
+.dropdown {
+  display: none;                /* меню скрыто по умолчанию */
+  position: absolute;           /* абсолютное позиционирование относительно .header__item */
+  top: 100%;                    /* прямо под пунктом меню */
+  left: 0;                      /* выравнивание по левому краю */
+  background: #fff;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  min-width: 180px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  z-index: 10;
+}
+.header__item:hover .dropdown,
+.header__item:focus-within .dropdown {
+  display: block;              /* меню появляется при наведении или фокусе */
+}
+.dropdown__item {
+  padding: 10px 20px;          /* отступы внутри пунктов меню */
+}
+.dropdown__link {
+  color: rgba(3, 178, 165, 1); /* Цвет ссылок в выпадающем меню */
+  text-decoration: none;            /* убрать подчёркивание */
+  display: block;           /* чтобы ссылка занимала всю ширину пункта меню */
+  font-weight: 700;         /* Жирный шрифт для ссылок в меню */
+}
+.dropdown__item:hover {
+  background: rgba(227, 245, 245, 1); /* подсветка при наведении */
+}
+/*Для раскрывающегося раздела Материалы в панели навигации - продолжение.
+Добавляем Unicodeстрелку справа от Материалы*/
+.has-dropdown > .header__link {
+  position: relative;                /* Позволяет абсолютно спозиционировать стрелку внутри ссылки */
+  padding-right: 20px;               /* Добавляет справа место для стрелки, чтобы она не перекрывала текст */
+}
+.has-dropdown > .header__link::after {
+  content: "⌵";                      /* Unicode-символ стрелки вниз, указывает на наличие подменю */
+  position: absolute;                /* Абсолютное позиционирование относительно .header__link */
+  right: 8px;                        /* Стрелка отступает на 8px от правого края ссылки */
+  top: 50%;                          /* Стрелка выравнивается по вертикали по центру ссылки */
+  transform: translateY(-50%);       /* Корректирует позицию стрелки, чтобы она была идеально по центру */
+  font-size: 1em;                    /* Размер стрелки - такой же, как основной текст (можете менять) */
+  color: #010407;                    /* Цвет стрелки - черный, как пример (подбераем свой) */
+  pointer-events: none;              /* Чтобы стрелка не мешала клику по ссылке "Материалы" */
+}
+/*Кнопка "Подобрать психолога" Кнопка фиксированной ширины и высоты, но её содержимое располагается 
+по горизонтали с flex, элементы (например, иконки и текст) будут с промежутком 10px, выровнены по 
+левому краю и "по центру" вертикально внутри кнопки, а от краёв кнопки до содержимого будут отступы 
+по 20px (по бокам) и 14px (сверху и снизу).*/
+.header__button {
+color: rgba(3, 178, 165, 1); /* Цвет текста кнопки */
+font-size: clamp(12px, 1.4vw, 16px); /* Адаптивный размер шрифта */
+font-weight: 700;
+line-height: 20px;
+letter-spacing: 0%;
+text-align: center;
+padding: clamp(10px, 1.2vw, 14px) clamp(12px, 1.8vw, 20px); /* Адаптивные отступы */
+/* button */
+max-width: clamp(150px, 20vw, 230px); /* Адаптивная максимальная ширина кнопки */
+width: 100%;                           /* Кнопка занимает всю доступную ширину до max-width */
+min-width: 120px;                      /* Минимальная ширина кнопки */
+height: clamp(40px, 5vw, 48px);        /* Адаптивная высота кнопки */
+/* Автолейаут */
+display: flex;                         /* Внутри кнопки работает Flexbox для дочерних элементов */
+flex-direction: row;                   /* Вложенные элементы располагаются по горизонали (в строку) */
+justify-content: center;               /* Содержимое выравнивается по центру кнопки */
+align-items: center;                   /* Центрирует содержимое (например, текст и иконки) по вертикали относительно кнопки */
+gap: 10px;                             /* Промежуток между элементами внутри кнопки — 10px */
+white-space: nowrap;                   /* ВАЖНО: Запрещает перенос текста внутри кнопки на новую строку */
+border: none;                           /* Убирает стандартную рамку кнопки */
+background-color: rgba(227, 245, 245, 1); /* Фоновый цвет кнопки */
+border-radius: 4px;                    /* Скругленные углы кнопки с радиусом 4px */
+cursor: pointer;                       /* Курсор меняется на указатель при наведении на кнопку */
+flex-shrink: 0;                        /* Кнопка не сжимается */
+}
+/*------------------HEADER-------------------*/
+/*------------------MAIN-------------------*/
+.main__text {
+color: var(--text/ primary, rgba(51, 51, 51, 1));
+font-size: 48px;
+font-weight: 700;
+line-height: 56px;
+letter-spacing: 0%;
+text-align: left;
+margin-top: 30px; /* Отступ сверху для расстояния от хлебных крошек */
+}
+/* Стили для grid-разметки main и aside */
+.layout__main-sidebar {
+  display: flex; /* устанавливаем флекс-контейнер */
+}
+.main__content {
+  display: flex;
+  flex-direction: column; /* Располагаем статьи в колонку */  
+  min-width: 0; /* Чтобы контент не выходил за границы контейнера */
+  background-color: transparent; /* Фоновый цвет для наглядности */
+  margin-right: 228px; /* Отступ справа между основным контентом и сайдбаром */
+  margin-left: 120px; /* Отступ слева для основного контента */
+}
+.main__blog-article {
+  max-width: 690px; /* Фиксированная ширина основной статьи */
+  width: 100%; /* Ширина статьи занимает всю доступную ширину родительского контейнера */
+}
+.sidebar {
+  flex: 0 0 282px; /* flex-grow: 0; Элемент НЕ увеличивается — не занимает лишнее свободное место в контейнере.
+flex-shrink: 0;Элемент НЕ сжимается — останется указанного размера, даже если места не хватает.
+flex-basis: 282px;Базовая ширина (или высота, если flex-direction: column) элемента — 282 пикселя. */
+width: 282px; /* Фиксированная ширина сайдбара - для старых браузеров*/
+}
+.main__blog-article-image {
+  margin-top: 24px; /* Отступ сверху от заголовка статьи */
+  width: 100%; /* Изображение занимает всю ширину родительского контейнера */
+  height: 331px; /* Фиксированная высота изображения */
+}
+.article__meta {
+  margin-top: 16px; /* Отступ сверху от изображения статьи */
+  display: flex; /* Используем Flexbox для расположения метаданных */
+  gap: 8px; /* Расстояние между элементами метаданных */
+  font-size: clamp(12px, 1.2vw, 14px); /* Адаптивный размер шрифта */
+  color: rgba(73, 73, 73, 1); /* Цвет текста метаданных */
+}
+/*Стили для "Содержания"*/
+.main__blog-article-toc {
+  width: 588px; /* Фиксированная ширина блока "Содержание" */
+  margin-top: 24px; /* Отступ сверху для блока "Содержание" */
+}
+.main__blog-article-toc-list {
+  margin-top: 16px; /* Отступ сверху от "Содержание" */
+}
+/*Стили для ссылок в "Содержании"*/
+.main__blog-article-toc-link {
+  color: rgba(51, 51, 51, 1); /* Цвет текста ссылок */
+  font-size: 16px; /* Размер шрифта ссылок */
+  font-weight: 500; /* Нормальный вес шрифта */
+  line-height: 24px; /* Высота строки */
+  cursor: pointer; /* Курсор при наведении */
+}
+.main__blog-article-toc-sublink, 
+.main__blog-article-toc-sublink-level2, 
+.main__blog-article-toc-sublink-level3 {
+  color: rgba(51, 51, 51, 1); /* Цвет текста ссылок подзаголовков */
+  font-weight: 500; /* Нормальный вес шрифта */
+  cursor: pointer; /* Курсор при наведении */
+}
+/*Стили для подзаголовка первого уровня*/
+.main__blog-article-toc-sublist {
+  list-style: none; /* убираем маркеры списка */
+  padding-left: 24px; /* отступ слева для вложенного списка */
+  margin-top: 4px; /* отступ сверху для вложенного списка */
+}
+/*Стили для подзаголовка второго и третьего уровня*/
+.main__blog-article-toc-sublist-level2, 
+.main__blog-article-toc-sublist-level3 {
+  list-style: none; /* убираем маркеры списка */
+  padding-left: 16px; /* отступ слева для вложенного списка */
+  margin-top: 4px; /* отступ сверху для вложенного списка */
+}
+/*Делаем кружок*/
+.main__blog-article-toc-list {
+  list-style: none; /* убираем маркеры списка */
+  padding-left: 32px; /* добавляем отступ слева, чтобы освободить место под свой кружок */
+}
+.main__blog-article-toc-list li {
+  position: relative; /* чтобы можно было позиционировать псевдоэлемент относительно этого элемента */
+}
+/* Кружки только у первых двух и двух последних li */
+.main__blog-article-toc-list > li:nth-child(1)::before,
+.main__blog-article-toc-list > li:nth-child(2)::before,
+.main__blog-article-toc-list > li:nth-last-child(2)::before,
+.main__blog-article-toc-list > li:last-child::before {
+  content: ""; /* создаем пустой контент для псевдоэлемента */
+  position: absolute; /* позиционируем абсолютно относительно родителя */
+  left: -24px; /* сдвигаем влево */
+  top: 50%; /* по центру по вертикали */
+  transform: translateY(-50%); /* выравниваем по центру */
+  width: 8px; /* ширина кружка */
+  height: 8px; /* высота кружка */
+  border-radius: 50%; /* делаем кружок */
+  background-color: rgba(3, 178, 165, 1); /* цвет кружка */
+  display: inline-block; /* чтобы псевдоэлемент занимал место */
+}
+/*если кружок «прыгает», особенно если внутри li есть вложенный список, 
+значит, высота li увеличивается, и кружок центрируется по всей 
+высоте li (а не по первой строке текста!) - т.о. кружок всегда будет находиться,
+ на расстоянии 12 пикселей от верхнего края элемента li, независимо от высоты пункта*/
+.main__blog-article-toc-list > li:nth-child(2)::before {
+  top: 12px; /* сдвигаем вниз для второго элемента */
+  transform: none; /* убираем вертикальное выравнивание */
+}
+/*Стили для основного текста статьи*/
+.main__blog-article-text-title {
+  margin-top: 24px; /* Отступ сверху от основного текста статьи */
+  color: rgba(51, 51, 51, 1); /* Цвет заголовков внутри статьи */
+  font-size: 24px; /* Размер шрифта заголовков внутри статьи */
+  font-weight: 700; /* Жирный вес шрифта для заголовков */
+  line-height: 32px; /* Высота строки заголовков внутри статьи */
+}
+.main__blog-article-text-main {
+  margin-top: 16px; /* Отступ сверху от метаданных статьи */
+  color: rgba(51, 51, 51, 1); /* Цвет основного текста статьи */
+  font-size: 16px; /* Размер шрифта основного текста статьи */
+  font-weight: 500; /* Нормальный вес шрифта */
+  line-height: 24px; /* Высота строки основного текста статьи */
+  text-align: justify; /* Выравнивание текста по ширине */
+  max-width: 80ch; /* Максимальная ширина строки для удобочитаемости */
+}
+/*Стили для цитат в статье*/
+.main__blog-article-text-list-wrapper {
+  background-color: rgba(243,247,254,1); /* Фоновый цвет для цитаты */
+  border-radius: 16px; /* Скругление углов */
+  margin-top: 24px; /* Отступ сверху от основного текста статьи */
+  /* Добавлено фоновое изображение для цитаты и отдельные стили для него */
+  background-image: url("image/svg/66.svg");
+  background-repeat: no-repeat; /* Не повторять изображение */
+  background-position: left 24px top 24px; /* Позиционирование svg */
+}
+.main__blog-article-text-quote {
+  padding: 24px; /* Отступы внутри блока цитаты */
+}
+.main__blog-article-text-quote-content {
+  margin-top: 8px; /* Отступ */
+  font-size: 16px; /* Размер шрифта цитаты */
+  font-weight: 400; /* Нормальный вес шрифта */
+  line-height: 24px; /* Высота строки цитаты */
+  font-style: italic;
+}
+.main__blog-article-author-quote {
+  margin-top: 8px; /* Отступ сверху от текста цитаты */
+  font-size: 16px; /* Размер шрифта автора цитаты */
+  font-weight: 700; /* Жирный вес шрифта для автора цитаты */
+  line-height: 24px; /* Высота строки для автора цитаты */
+}
+/*окончание стилей для цитат в статье*/
+/*Добавляем кружки в статье, начиная с секции "Что еще можно делать с тревогой?"*/
+.bullit {
+  padding-left: 32px; /* добавляем отступ слева, чтобы освободить место под свой кружок */
+}
+.bullit {
+  position: relative; /* чтобы можно было позиционировать псевдоэлемент относительно этого элемента */
+}
+.bullit::before {
+  content: ""; /* создаем пустой контент для псевдоэлемента */
+  position: absolute; /* позиционируем абсолютно относительно родителя */
+  left: 8px; /* сдвигаем влево */
+  top: 12%; /* по центру по вертикали */
+  transform: translateY(-50%); /* выравниваем по центру */
+  width: 8px; /* ширина кружка */
+  height: 8px; /* высота кружка */
+  border-radius: 50%; /* делаем кружок */
+  background-color: rgba(3, 178, 165, 1); /* цвет кружка */
+  display: inline-block; /* чтобы псевдоэлемент занимал место */
+}
+/*Стили для figcaption*/
+.main__blog-article-image-caption {
+  color: rgba(134,134,134,1); /* Цвет текста подписи к изображению */
+  font-size: 14px; /* Размер шрифта подписи к изображению */
+  line-height: 130%; /* Высота строки подписи к изображению */
+  margin-top: 16px; /* Отступ сверху от изображения */
+  letter-spacing: 0.25px; /* Межбуквенный интервал */
+}
+/*Стили для цитатs в статье в секции 2*/
+.main__blog-article-text-list-wrapper2 {
+  margin-top: 24px; /* Отступ сверху от основного текста статьи */
+  /* Добавлено фоновое изображение для цитаты и отдельные стили для него */
+  background-image: url("image/png/figure1.png");
+  background-repeat: no-repeat; /* Не повторять изображение */
+  background-position: center; /* Позиционирование svg */
+  background-size: contain; /* фон полностью помещается в блок (всегда виден полностью) */
+}
+.main__blog-article-text-quote2 {
+  padding: 24px 104px 48px 102px; /* Отступы внутри блока цитаты */
+  /*выравнивание текста по центру*/
+  text-align: center;
+}
+/*Стили для блока main__blog-article-text-list-wrapper3*/
+.main__blog-article-text-list-wrapper3 {
+  margin-top: 24px; /* Отступ сверху от основного текста статьи */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: flex-start; /* Выравнивание по верхнему краю */
+  gap: 24px; /* Расстояние между элементами: каринка и абзац */
+}
+.main__blog-article-text-main-wrap {
+  font-size: 16px; /* Размер шрифта основного текста статьи */
+  font-weight: 500; /* Нормальный вес шрифта */
+  line-height: 24px; /* Высота строки основного текста статьи */
+  text-align: justify; /* Выравнивание текста по ширине */
+}
+/*Стили для упражнений 1, 2, 3 в статье*/
+.main__blog-article-exercise-1, .main__blog-article-exercise-2, .main__blog-article-exercise-3 {
+  margin-top: 24px; /* Отступ сверху от основного текста статьи */
+  padding: 24px 24.5px; /* Отступы внутри блока упражнения */
+
+  border-radius: 16px; /* Скругление углов */
+}
+.main__blog-article-exercise-1 {
+   background-color: rgba(254, 250, 236, 1); /* Фоновый цвет для блока упражнения 1 */
+}
+.main__blog-article-exercise-2 {
+   background-color: rgba(255, 243, 235, 1); /* Фоновый цвет для блока упражнения 2 */
+}
+.main__blog-article-exercise-3 {
+   background-color: rgba(3, 178, 165, 0.1); /* Фоновый цвет для блока упражнения 3 */
+}
+.main__blog-article-exercise-title {
+  font-size: 16px; /* Размер шрифта заголовка упражнения */
+  font-weight: 700; /* Жирный вес шрифта для заголовка упражнения */
+  line-height: 24px; /* Высота строки заголовка упражнения */
+}
+.main__blog-article-exercise-text {
+  margin-top: 8px; /* Отступ сверху от заголовка упражнения */
+  font-size: 16px; /* Размер шрифта текста упражнения */
+  font-weight: 500; /* Нормальный вес шрифта */
+  line-height: 24px; /* Высота строки текста упражнения */
+  text-align: justify; /* Выравнивание текста по ширине - сделала по своему усмотрению, так как считаю текст визуально эстетичнее */
+  max-width: 80ch; /* Максимальная ширина строки для удобочитаемости */
+}
+/*Стили для svg в статье*/
+.main__blog-svg-wrap {
+  margin-top: 24px; /* Отступ сверху от основного текста статьи */
+  margin-bottom: 8px; /* Отступ снизу от основного текста статьи */
+  display: flex;
+  justify-content: center;  /* Центрируем SVG по горизонтали */
+}
+/*Стили для фильтра по темам Блога в в нижней части каждой статьи*/
+.main__blog-article-filter {
+  margin-top: 24px; /* Отступ сверху от основного текста статьи */
+  margin-bottom: 48px; /* Отступ снизу до основного текста статьи */
+}
+.main__blog-article-filter-list {
+  display: flex; /* Используем Flexbox для расположения фильтра */
+  flex-wrap: wrap; /* Разрешаем перенос элементов на новую строку при необходимости */
+  list-style: none; /* убираем маркеры списка */
+  gap: 16px; /* Расстояние между элементами фильтра */
+}
+.main__blog-article-filter-list li:not(:last-child):not(:nth-child(5))::after {
+  content: "•"; /* Добавляем точку после каждого элемента, кроме последнего */
+  position: absolute; /* Абсолютное позиционирование */
+  margin: 0 8px; /* Отступы слева и справа от точки */
+}
+.main__blog-article-filter-button {
+  background: none; /* Убираем стандартный фон кнопки */
+  border: none; /* Убираем стандартную границу кнопки */
+  padding: 0; /* Убираем отступы внутри кнопки */
+  cursor: pointer; /* Указатель мыши при наведении */
+  font-size: 14px; /* Размер шрифта кнопки */
+  font-weight: 400; /* Нормальный вес шрифта */
+  color: rgba(41, 99, 163, 1); /* Цвет текста кнопки */
+  line-height: 20px; /* Высота строки кнопки */
+}
+/*Секция "Поддержка"*/
+/*Стили для фонового изображения поддержки в статье*/
+.blog__support-bg-image {
+  background-image: url(image/png/Images15.png);
+  position: absolute; /* Абсолютное позиционирование */
+  background-repeat: no-repeat; /* Не повторять изображение */
+  background-size: contain; /* фон полностью помещается в блок (всегда виден полностью) */
+  top: 0;             /* отступ от верхнего края */
+  right: 339px;       /* отступ от правого края */
+  width: 369px;
+  height: 369px;
+}
+.blog__support-bg-image2 {
+  background-image: url(image/png/figure3.png);
+  position: absolute; /* Абсолютное позиционирование */
+  background-repeat: no-repeat; /* Не повторять изображение */
+  background-size: contain; /* фон полностью помещается в блок (всегда виден полностью) */
+  top: 0;             /* отступ от верхнего края */
+  right: -198px;       /* отступ от правого края */
+  width: 272px;
+  height: 240px;
+}
+.blog__support-section {
+  position: relative; /* Чтобы фоновое изображение позиционировалось относительно этой секции */
+  display: flex; /* Используем Flexbox для расположения секции поддержки */
+  justify-content: space-between; /* Распределение пространства между элементами */
+  align-items: flex-start; /* Выравнивание по вертикали по началу */
+  margin-left: 120px; /* Отступ слева для секции поддержки */
+  margin-top: 72px; /* Отступ сверху для секции поддержки */
+  margin-bottom: 158px; /* Отступ снизу для секции поддержки */
+  overflow: hidden; /* Чтобы фоновое изображение не выходило за пределы секции */
+}
+.blog__support-content {
+  width: 348px; /* Фиксированная ширина контента поддержки */
+  height: 280px; /* Фиксированная высота контента поддержки */
+}
+.blog__support-title {
+  color: rgba(51, 51, 51, 1); /* Цвет заголовка поддержки */
+  font-size: 48px; /* Размер шрифта заголовка поддержки */ 
+  font-weight: 700; /* Жирный вес шрифта для заголовка поддержки */
+  line-height: 56px; /* Высота строки заголовка поддержки */
+  font-style: bold; /* Жирный стиль */
+}
+.blog__support-text {
+  margin-top: 24px; /* Отступ сверху от заголовка поддержки */
+  margin-bottom: 32px; /* Отступ снизу от заголовка поддержки */
+  color: rgba(51, 51, 51, 1); /* Цвет текста поддержки */
+  font-size: 18px; /* Размер шрифта текста поддержки */
+  font-weight: 400; /* Нормальный вес шрифта */
+  line-height: 26px; /* Высота строки текста поддержки */
+}
+/*Стили для фонового изображения внизу страницы*/
+.blog__bg-image-wrapper {
+  margin-top: 25px; /* Отступ сверху от секции поддержки */
+  position: relative; /* Чтобы фоновое изображение позиционировалось относительно этого контейнера */
+  width: 100%; /* Контейнер занимает всю ширину */
+  height: 82px; /* Фиксированная высота контейнера */
+  overflow: hidden; /* Чтобы фоновое изображение не выходило за пределы контейнера */
+}
+.blog__bg-image {
+  background-image: url(image/png/gradient.png);
+  position: absolute; /* Абсолютное позиционирование */
+  background-repeat: no-repeat; /* Не повторять изображение */
+  background-size: cover; /* изображение покрывает весь контейнер */
+  top: 0;             /* отступ от верхнего края */
+  left: 0;            /* отступ от левого края */
+  width: 100%;        /* ширина на всю ширину контейнера */
+  height: 100%;       /* высота на всю высоту контейнера */
+}
+/*стили для сайдбара*/
+.sidebar {
+  margin-right: 120px; /* Отступ справа для сайдбара */
+  background-color: transparent; /* Фоновый цвет для наглядности */
+}
+/*Стили для блока "Больше материалов" в сайдбаре*/
+.sidebar__image {
+  width: 100%; /* Изображение занимает всю ширину родительского контейнера */
+  height: auto; /* Высота изображения автоматически подстраивается под ширину */
+}
+.sidebar__block-more {
+  display: flex; /* Используем Flexbox для расположения блока */
+  flex-direction: column; /* Располагаем элементы в колонку */
+  align-items: center;  /* Выравнивание по центру */
+  background-color: rgba(230, 240, 253, 1); /* Фоновый цвет для блока "Больше материалов" */
+  border-radius: 16px; /* Скругление углов */
+  padding: 24px; /* Отступы внутри блока */
+  max-width: 282px; /* Максимальная ширина блока */
+  max-height: 512px; /* Максимальная высота блока */
+  margin-bottom: 24px; /* Отступ снизу для блока */
+}
+.sidebar__block-more-title {
+  margin-top: 24px; /* Отступ сверху от заголовка блока */
+  text-align: center; /* Выравнивание текста по центру */
+  font-size: 18px; /* Размер шрифта заголовка блока */
+  font-weight: 700; /* Жирный вес шрифта для заголовка блока */
+  line-height: 24px; /* Высота строки заголовка блока */
+}
+.sidebar__block-more-text {
+  margin-top: 11px; /* Отступ сверху от заголовка блока */
+  text-align: center; /* Выравнивание текста по центру */
+  font-size: 14px; /* Размер шрифта текста блока */
+  font-weight: 400; /* Нормальный вес шрифта */
+  line-height: 20px; /* Высота строки текста блока */
+}
+.sidebar__block-more-button {
+  margin-top: 24px; /* Отступ сверху от текста блока */
+  max-width: 234px; /* Максимальная ширина кнопки */
+  width: 100%; /* Ширина кнопки занимает всю доступную ширину родительского контейнера */
+  height: 48px; /* Фиксированная высота кнопки */
+  padding: 12px 16px; /* Отступы внутри кнопки */
+  background-color: rgba(53, 179, 169, 1);
+  border-radius: 4px; /* Скругленные углы кнопки */
+  color: rgba(255, 255, 255, 1); /* Цвет текста кнопки */
+  font-size: 16px; /* Размер шрифта кнопки */
+  font-weight: 700; /* Жирный вес шрифта для кнопки */
+  line-height: 24px; /* Высота строки для кнопки */
+  text-align: center; /* Выравнивание текста по центру */
+  border: none; /* Убираем стандартную границу кнопки */
+  cursor: pointer; /* Курсор при наведении */
+}
+/*Стили для блока "Психолог" в сайдбаре*/
+.sidebar__block-psychologist {
+  display: flex; /* Используем Flexbox для расположения блока */
+  flex-direction: column; /* Располагаем элементы в колонку */
+  border-radius: 16px; /* Скругление углов */
+  padding: 24px; /* Отступы внутри блока */
+  max-width: 282px; /* Максимальная ширина блока */
+  margin-bottom: 28px; /* Отступ снизу для блока */
+  border: 1px solid rgba(222, 222, 222, 1); /* Граница блока */
+  align-items: center;  /* Выравнивание по центру */  
+}
+.sidebar__image-avatar {
+  width: 120px; /* Фиксированная ширина аватара */
+  height: 120px;  /* Фиксированная высота аватара */
+  border-radius: 50%; /* Делает изображение круглым */
+  object-fit: cover;  /* Изображение покрывает весь контейнер, сохраняя пропорции */
+  object-position: center; /* Центрирует изображение внутри контейнера */
+  margin-bottom: 16px; /* Отступ снизу для аватара */
+}
+/*Делаем надписи чат и видео возле аватарки*/
+.sidebar__block-avatar-container {
+  position: relative; /* Для абсолютного позиционирования вложенных элементов */
+  display: inline-block; /* Чтобы контейнер занимал только необходимое пространство */
+}
+.sidebar__block-avatar-label-chat,
+.sidebar__block-avatar-label-video {
+  position: absolute; /* Абсолютное позиционирование относительно контейнера */
+  background-color: rgba(243, 244, 248, 0.7); /* Фоновый цвет ярлыка */
+  font-size: 12px; /* Размер шрифта ярлыка */
+  font-weight: 500; /* Жирный вес шрифта для ярлыка */
+  line-height: 18px; /* Высота строки ярлыка */
+  padding: 3px 6px; /* Отступы внутри ярлыка */
+  border-radius: 6px; /* Скругленные углы ярлыка */
+}
+.sidebar__block-avatar-label-video {
+  display: flex;  /* Используем Flexbox для расположения ярлыка видео */
+  align-items: center;  /* Выравнивание по центру */
+  right: 90px; /* Отступ справа для ярлыка видео */
+  top: 28px; /* Отступ сверху для ярлыка видео */
+  width: 74px; /* Фиксированная ширина ярлыка видео */
+  height: 24px; /* Фиксированная высота ярлыка видео */
+}
+.sidebar__block-avatar-label-chat {
+  display: flex;  /* Используем Flexbox для расположения ярлыка чата */
+  align-items: center;  /* Выравнивание по центру */
+  top: -5px; /* Отступ сверху для ярлыка чата */
+  right: 60px; /* Отступ справа для ярлыка чата */
+  width: 104px; /* Фиксированная ширина ярлыка чата */
+  height: 24px; /* Фиксированная высота ярлыка чата */
+} 
+.sidebar__block-avatar-icon {
+  margin-right: 4px; /* Отступ справа от иконки */
+  display: block; 
+}
+.sidebar__block-psychologist-name {
+  font-size: 20px; /* Размер шрифта имени психолога */
+  font-weight: 700; /* Жирный вес шрифта для имени психолога */
+  line-height: 28px; /* Высота строки имени психолога */
+  text-align: center; /* Выравнивание текста по центру */
+  font-style: bold; /* Жирный стиль */
+}
+.sidebar__block-psychologist-specialty {
+  font-size: 16px; /* Размер шрифта специальности психолога */
+  font-weight: 600; /* Нормальный вес шрифта */
+  line-height: 24px; /* Высота строки специальности психолога */
+  text-align: center; /* Выравнивание текста по центру */
+}
+.sidebar__block-psychologist-separator {
+  display: flex; /* Используем Flexbox для расположения разделителя */
+  justify-content: center; /* Центрируем разделитель по горизонтали */
+  color: rgba(162, 167, 177, 1); /* Цвет разделителя и текста */
+}
+.sidebar__block-psychologist-description:not(:first-child)::before {
+  content: '•';
+  margin: 0 8px;
+  vertical-align: middle;
+}
+.sidebar__image-line {
+  margin: 20px 0; /* Отступы сверху и снизу для линии */
+}
+.sidebar__block-psychologist-title {
+  font-size: 16px; /* Размер шрифта заголовка блока */
+  font-weight: 700; /* Жирный вес шрифта для заголовка блока */
+  line-height: 24px; /* Высота строки заголовка блока */
+  text-align: left !important; /* Выравнивание текста по левому краю */
+}
+.sidebar__block-psychologist-list {
+  margin-top: 8px; /* Отступ сверху от заголовка блока */
+  list-style: none; /* убираем маркеры списка */
+}
+.sidebar__block-psychologist-item {
+  font-size: 14px; /* Размер шрифта элемента списка */
+  font-weight: 400; /* Нормальный вес шрифта */
+  line-height: 20px; /* Высота строки элемента списка */
+}
+.sidebar__block-psychologist-button {
+  margin-top: 16px; /* Отступ сверху от списка */
+  margin-bottom: 24px; /* Отступ снизу от списка */
+  max-width: 218px; /* Максимальная ширина кнопки */
+  width: 100%; /* Ширина кнопки занимает всю доступную ширину родительского контейнера */
+  height: 48px; /* Фиксированная высота кнопки */
+  padding: 12px 16px; /* Отступы внутри кнопки */
+  background-color: rgba(53, 179, 169, 1);
+  border-radius: 4px; /* Скругленные углы кнопки */
+  color: rgba(255, 255, 255, 1); /* Цвет текста кнопки */
+  font-size: 16px; /* Размер шрифта кнопки */
+  font-weight: 700; /* Жирный вес шрифта для кнопки */
+  line-height: 24px; /* Высота строки для кнопки */
+  text-align: center; /* Выравнивание текста по центру */
+  border: none; /* Убираем стандартную границу кнопки */
+  cursor: pointer; /* Курсор при наведении */
+}
+/*Делаем кружки для списка психологов*/
+.sidebar__block-psychologist-list {
+  padding-left: 0; /* Убираем отступ слева */
+}
+.sidebar__block-psychologist-item {
+  position: relative; /* Для позиционирования псевдоэлемента */
+  padding-left: 24px; /* Отступ слева для текста */
+}
+.sidebar__block-psychologist-item::before {
+  content: ''; /* Пустой контент для псевдоэлемента */
+  position: absolute; /* Абсолютное позиционирование */
+  left: 8px; /* Отступ слева */
+  top: 50%; /* Центрируем по вертикали */
+  transform: translateY(-50%); /* Центрируем по вертикали */
+  width: 8px; /* Ширина кружка */
+  height: 8px; /* Высота кружка */
+  border-radius: 50%; /* Скругляем углы */
+  background-color: rgba(53, 179, 169, 1); /* Цвет кружка */
+}
+/*Стили для блока "Дарите заботу*/
+.sidebar__block-make-happy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: rgba(41, 99, 163, 1);
+  border-radius: 16px;
+  text-align: center;
+  width: 282px;
+  height: 280px;
+  width: 100%;
+  background-image: url(image/svg/sidebar_part3_1.svg);
+}
+.sidebar__block-make-happy-title {
+  color: rgba(255, 255, 255, 1);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+  font-weight: bold; 
+  margin: 48px 24px 12px 24px;
+}
+.sidebar__block-make-happy-image {
+  position: absolute;
+  width: 100%;
+  max-height: auto;
+  bottom: 0;
+}
+/*Стили для блока "Купить"*/
+.sidebar__block-buy {
+  position: relative; /* Фиксированное позиционирование - Это важно для абсолютного позиционирования вложенных изображений */
+  max-width: 280px; /* Максимальная ширина блока */
+  height: 302px; /* Фиксированная высота блока */
+  display: flex; /* Используем Flexbox для расположения блока */
+  flex-direction: column; /* Располагаем элементы в колонку */
+  border-radius: 16px; /* Скругление углов */
+  padding: 32px; /* Отступы внутри блока */
+  max-width: 282px; /* Максимальная ширина блока */
+  margin-top: 42px; /* Отступ сверху для блока */
+  margin-bottom: 28px; /* Отступ снизу для блока */
+  border: 1px solid rgba(222, 222, 222, 1); /* Граница блока */
+  align-items: flex-start;  /* Выравнивание по центру */
+  overflow: hidden; /* Скрываем все, что выходит за пределы блока */
+}
+.sidebar__block-buy-title {
+  font-size: 18px; /* Размер шрифта заголовка блока */
+  font-weight: 700; /* Жирный вес шрифта для заголовка блока */
+  line-height: 26px; /* Высота строки заголовка блока */
+  text-align: left; /* Выравнивание текста по левому краю */
+  font-style: bold; /* Жирный стиль */
+  color: rgba(41, 99, 163, 1);
+}
+.sidebar__block-buy-text {
+  margin-top: 16px; /* Отступ сверху от заголовка блока */
+  font-size: 14px; /* Размер шрифта текста блока */
+  font-weight: 400; /* Нормальный вес шрифта */
+  line-height: 20px; /* Высота строки текста блока */
+  text-align: left; /* Выравнивание текста по левому краю */
+  color: rgba(1, 22, 50, 1);
+  font-family: 'Open Sans', sans-serif;
+}
+.sidebar__block-buy-price {
+  margin-top: 16px; /* Отступ сверху от текста блока */
+  font-size: 24px; /* Размер шрифта цены */
+  font-weight: 700; /* Жирный вес шрифта для цены */
+  line-height: 32px; /* Высота строки цены */
+  text-align: left; /* Выравнивание текста по левому краю */
+  color: rgba(51, 51, 51, 1);
+}
+.sidebar__block-buy-button {
+  margin-top: 16px; /* Отступ сверху от цены */
+  width: 108px; /* Фиксированная ширина кнопки */
+  height: 48px; /* Фиксированная высота кнопки */
+  padding: 12px 16px; /* Отступы внутри кнопки */
+  background-color: rgba(53, 179, 169, 1);
+  border-radius: 4px; /* Скругленные углы кнопки */
+  color: rgba(255, 255, 255, 1); /* Цвет текста кнопки */
+  font-size: 16px; /* Размер шрифта кнопки */
+  font-weight: 700; /* Жирный вес шрифта для кнопки */
+  line-height: 24px; /* Высота строки для кнопки */
+  text-align: center; /* Выравнивание текста по центру */
+  border: none; /* Убираем стандартную границу кнопки */
+  cursor: pointer; /* Курсор при наведении */
+}
+.sidebar__block-buy-images {
+  position: absolute; /* Абсолютное позиционирование внутри блока */
+  bottom: -50px;        /* отступ от нижнего края блока */
+  left: 165px;          /* отступ от левого края блока */
+}
+/* Общие стили для иконок */
+.sidebar__block-buy-icon {
+  position: absolute;
+  border-radius: 8px;
+  object-fit: contain;
+}
+/* Оранжевая — левее и ПОЗАДИ (меньше z-index) */
+.sidebar-icon-orange {
+  left: 0;
+  bottom: 24px;    /* чуть ниже, чем синяя */
+  z-index: 1;        /* позади - МЕНЬШЕ значение = на заднем плане */
+}
+/* Синяя — справа и ПЕРЕД */
+.sidebar-icon-blue {
+  left: 24px;        /* чуть правее, чем оранжевая */
+  bottom: 0;    /* чуть выше, чем оранжевая */
+  z-index: 2;        /* поверх - БОЛЬШЕ значение = на переднем плане */
+}
+/*----------------------------------------Стили для footer----------------------------------------*/
+.footer {
+  background-color: rgba(41, 99, 163, 1); /* Фон на всю ширину */
+  width: 100%; /* Футер занимает всю ширину экрана */
+}
+.footer__layout {
+  max-width: 1200px; /* Ограничение ширины контента */
+  display: flex; 
+  flex-wrap: nowrap; /* Запрещаем перенос элементов - все в одну строку */
+  margin-left: 120px; 
+  margin-right: 153px;
+  gap: clamp(16px, 3vw, 32px); /* Адаптивное расстояние между элементами */
+  align-items: flex-start; /* Выравнивание элементов по верхнему краю */
+}
+/*Стили для меню в footer - делаем 2 колонки для дополнительного меню через grid*/
+.main__blog-footer-menu {
+  list-style: none; /* Убираем маркеры списка */
+  display: grid; /* Используем CSS Grid для расположения в колонки */
+  grid-template-columns: repeat(2, minmax(auto, 155px)); /* 2 колонки с максимальной шириной */
+  grid-template-rows: repeat(5, minmax(auto, 36.8px)); /* 5 рядов с ограничением высоты */
+  grid-auto-flow: column; /* Заполняем по колонкам (сверху вниз) */
+  column-gap: clamp(30px, 6vw, 93px); /* Адаптивное расстояние между колонками */
+  row-gap: clamp(12px, 1.5vw, 16px); /* Адаптивный промежуток между строками */
+  padding: 0; /* Убираем отступы */
+  margin: 0; /* Убираем отступы */
+  padding-top: 40px; /* Отступ сверху */
+  width: 310px; /* Фиксированная ширина меню */
+  height: 184px; /* Фиксированная высота меню */
+}
+/*элементы меню footer*/
+.main__blog-footer-menu-item {
+  font-weight: 700;
+  font-size: clamp(12px, 1.2vw, 14px); /* Адаптивный размер шрифта */
+  line-height: 24px;
+  white-space: nowrap; /* Запрещаем перенос текста */
+}
+/*запомнить - К ССЫЛКАМ*/
+.main__blog-footer-menu-link {
+  text-decoration: none; /* Убираем подчёркивание у ссылок */
+  color: rgba(255, 255, 255, 1); /* Белый цвет текста */
+  white-space: nowrap; /* Запрещаем перенос текста */
+}
+.main__blog-footer-subscribe-form {
+  margin-top: clamp(24px, 3vw, 40px); /* Адаптивный отступ сверху */
+  gap: 8px; /* Расстояние между элементами формы */
+  display: flex; /* Используем Flexbox для расположения элементов формы */
+  flex-direction: column; /* Располагаем элементы в колонку */
+  padding: 0 clamp(16px, 6vw, 91.5px) 14px clamp(16px, 6vw, 91.5px); /* Адаптивные отступы */
+  width: 100%; /* Ширина 100% */
+  min-width: 280px; /* Минимальная ширина для формы */
+  flex: 1; /* Форма занимает доступное пространство */
+}
+/*стили для кнопки подписки*/
+.main__blog-footer-subscribe-input {
+  flex: 1 1 auto; /* Позволяет полю ввода расширяться и сжиматься */
+  padding: 14px 10px; /* Отступы внутри поля ввода */
+  height: 48px; /* Фиксированная высота поля ввода */
+  border: none; /* Убираем стандартную границу */
+  border-radius: 4px; /* Скругленные углы */
+}
+.main__blog-footer-subscribe-button {
+  background-color: rgba(22, 200, 187, 1); /* Цвет фона кнопки */
+  border: none; /* Убираем границу */
+  border-radius: 4px; /* Скругленные углы */
+  padding: 14px 20px; /* Отступы внутри кнопки */
+  cursor: pointer; /* Курсор при наведении */
+  display: flex; /* Для центрирования иконки */
+  align-items: center; /* Выравнивание по центру */
+  justify-content: center; /* Выравнивание по центру */
+  position: absolute; /* Абсолютное позиционирование */
+  right: 0; /* Прижимаем кнопку к правому краю */
+  top: 0; /* Прижимаем к верхнему краю */
+  height: 48px; /* Фиксированная высота кнопки */
+  width: 64px; /* Фиксированная ширина кнопки*/
+}
+/*Подписка на новости и кнопка подписки в одну строку - оборачиваем в div
+и задаём flex*/
+/*Чтобы кнопка заходила на поле подписки (инпут), визуально перекрывала 
+его край или располагалась «поверх» на самом правом краю, используем позиционирование 
+(relative/absolute)*/
+.main__blog-footer-subscribe-input-wrapper {
+  position: relative; /* Для позиционирования кнопки */
+  display: flex; /* Используем Flexbox для расположения элементов */
+  max-width: 384px; /* Максимальная ширина контейнера */
+  width: 100%; /* Контейнер занимает всю доступную ширину */
+}
+.main__blog-footer-subscribe-label {
+  font-size: clamp(14px, 1.6vw, 18px); /* Адаптивный размер шрифта */
+  font-weight: 700;
+  line-height: 26px;
+  letter-spacing: 0%;
+  color: rgba(255, 255, 255, 1); /* Белый цвет текста */
+  text-align: left; /* Выравнивание текста по левому краю */
+  max-width: 356px; /* Максимальная ширина контейнера */
+}
+.main__blog-footer-subscribe-agreement {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0.25px;
+  color: rgba(255, 255, 255, 0.7); /* Белый цвет текста */
+  text-align: left; /* Выравнивание текста по левому краю */
+  max-width: 486px; /* Максимальная ширина контейнера */
+  width: 100%; /* Ширина 100% */
+}
+/*Стили для блока соц. сетей*/
+.footer__social {
+  display: flex; /* Используем Flexbox */
+  flex-direction: column; /* Элементы в колонку */
+}
+.footer__social-header {
+  display: flex; /* Используем Flexbox для расположения элементов */
+  flex-direction: row; /* Располагаем элементы в строку */
+  align-items: center;
+  font-size: clamp(14px, 1.6vw, 18px); /* Адаптивный размер шрифта */
+  font-weight: 700;
+  line-height: 26px;
+  letter-spacing: 0%;
+  color: rgba(255, 255, 255, 1); /* Белый цвет текста */
+  text-align: left; /* Выравнивание текста по левому краю */
+  margin-top: clamp(24px, 3vw, 40px); /* Адаптивный отступ сверху */
+  white-space: nowrap; /* Запрещаем перенос текста */
+}
+.footer__social-icon-member {
+    display: flex; /* Используем Flexbox для расположения иконки и текста */
+    align-items: center; /* Выравнивание по вертикали по центру */
+    margin-right: 8px; /* Расстояние между иконкой и текстом */
+    min-width: 100px; /* Минимальная ширина для иконок соцсетей */
+    min-height: 50px; /* Минимальная высота для иконок соцсетей */
+  }
+.footer__social-list {
+  display: flex; /* Используем Flexbox для расположения иконок */
+  flex-direction: row; /* Располагаем иконки в строку */
+  gap: clamp(12px, 1.5vw, 16px); /* Адаптивное расстояние между иконками */
+  margin-top: clamp(24px, 3vw, 40px); /* Адаптивный отступ сверху */
+  list-style: none; /* Убираем маркеры списка */
+  padding: 0; /* Убираем отступы */
+  flex-wrap: nowrap; /* Запрещаем перенос иконок */
+}
+.footer__social-icon {
+  width: 24px; /* Фиксированная ширина иконки */
+  height: 24px; /* Фиксированная высота иконки */
+}
+.footer__line {
+  display: block;
+  width: 100%calc(100% - 240px); /* Ширина линии с учётом отступов */;
+  height: 1px;
+  margin-top: 24px;
+  padding-left: clamp(20px, 8vw, 120px); /* Адаптивный отступ слева */
+  padding-right: clamp(20px, 8vw, 120px); /* Адаптивный отступ справа */
+}
+/*Стили для footer "Дополнительная информация"*/
+.footer__meta {
+  display: flex; /* Используем Flexbox для расположения элементов */
+  flex-direction: row; /* Располагаем элементы в строку */
+  gap: clamp(24px, 4vw, 48px); /* Адаптивное расстояние между элементами */
+  margin: 16px clamp(20px, 8vw, 120px) 0 clamp(20px, 8vw, 120px); /* Адаптивные отступы */
+  padding-bottom: 17px; /* Отступ снизу */
+  flex-wrap: nowrap; /* Запрещаем перенос элементов */
+  align-items: center; /* Выравнивание по центру */
+}
+.footer__meta-text, .footer__meta-link {
+  color: rgba(255, 255, 255, 0.7); /* Белый цвет текста */
+  font-size: clamp(11px, 1.2vw, 14px); /* Адаптивный размер шрифта */
+  font-weight: 400;
+  line-height: 20px;
+  text-align: left; /* Выравнивание текста по левому краю */
+  text-decoration: none; /* Убираем подчёркивание у ссылок */
+  white-space: nowrap; /* Запрещаем перенос текста */
+}
+/*Стили для кнопки-бургера*/
+.header__burger {
+  display: none; /* Скрываем кнопку-бургер по умолчанию */
+  width: 18px;
+  height: 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: relative; /* Для позиционирования линий бургера */
+  padding: 11px; /* Отступы внутри кнопки */
+  flex-shrink: 0; /* Чтобы кнопка не сжималась */
+}
+/* Линии бургера */
+.header__burger span,   /* Средняя линия */
+.header__burger::before, /* Верхняя линия */
+.header__burger::after  /* Нижняя линия */ {
+  display: block;        /* Делает линии блочными элементами */
+  width: 100%;       /* Линии занимают всю ширину кнопки */
+  height: 3px;     /* Фиксированная высота линий */
+  background-color: rgba(3, 178, 165, 1); /* Цвет линий */
+  position: absolute; /* Абсолютное позиционирование внутри кнопки */
+  transition: all 0.3s ease;  /* Плавный переход для анимации */
+  border-radius: 4px; /* Скругленные углы линий */
+}
+.header__burger span {
+  top: 50%; /* Средняя линия по центру */
+  transform: translateY(-50%);  /* Центрирование по вертикали */
+}
+.header__burger::before {
+  content: '';  /* Пустое содержимое для создания линии */
+  top: 0; /* Верхняя линия */
+}
+.header__burger::after {
+  content: '';  /* Пустое содержимое для создания линии */
+  bottom: 0; /* Нижняя линия */
+}
+/* ========================================
+   МЕДИА-ЗАПРОСЫ ДЛЯ АДАПТИВНОЙ ВЕРСТКИ
+   ======================================== */
+   /* iPad Pro 12.9" (1024x2242) */
+@media screen and (max-width: 1024px) {
+  body {
+    background-image: none !important; /* Убираем фоновое изображение для экономии ресурсов */
+  }
+  .header__list {
+    overflow-x: auto;       /* появляется горизонтальный скролл, если не помещается */
+    -webkit-overflow-scrolling: touch; /* плавность на iOS */
+    display: flex;
+    justify-content: flex-start; /* Изменено на flex-start для корректной прокрутки */
+  }
+  /* Добавляем невидимые элементы для отступов при прокрутке */
+  .header__list::before,  /* Добавляем невидимые элементы для отступов при прокрутке */
+  .header__list::after {  /* Добавляем невидимые элементы для отступов при прокрутке */
+    content: '';  /* Пустое содержимое для создания отступов */
+    display: block; /* Добавлено для создания отступа */
+    flex-shrink: 0; /* Чтобы отступы не сжимались */
+    width: 16px; /* Ширина отступа */
+  }
+  .blog__bg-image-wrapper {
+    display: none; /* Скрываем фоновое изображение для экономии ресурсов */
+  }
+  .main__blog-article-line {
+    display: none; /* Скрываем декоративную линию в статье */
+  }
+  .main__blog-article-filter-list {
+    display: none; /* Скрываем фильтр внутри статьи */
+  }
+  .main__blog-article-text-list-wrapper3 {
+    gap: 16px;
+  }
+  .main__blog-article-image-wrap {
+    width: 100%;
+  }
+  .main__blog-article-image-wrap3 {
+    width: 100%;
+    max-height: 380px;
+    object-fit: cover;
+    display: block;
+  }
+  /* Стили для хлебных крошек - обрезаем и добавляем многоточие */
+  .breadcrumbs__ellipsis {
+    text-overflow: ellipsis; /* Добавляем многоточие в конце */
+    overflow: hidden; /* Скрываем все, что не помещается */
+  }
+  .breadcrumbs {
+    white-space: nowrap; /* Запрещаем перенос текста */
+    overflow: hidden; /* Скрываем все, что не помещается */
+    width: 100%; /* Максимальная ширина контейнера */
+    display: block; /* Чтобы текст занимал всю ширину */
+  }
+  /* Стили для картинок в sidebar оранжевая — левее и ПОЗАДИ (меньше z-index) */
+.sidebar-icon-orange {
+  left: -30px;       /* чуть левее */    
+  bottom: 30px;    /* чуть ниже, чем синяя */
+  z-index: 1;        /* позади - МЕНЬШЕ значение = на заднем плане */
+}
+/* Синяя — справа и ПЕРЕД */
+.sidebar-icon-blue {
+  left: -15px;        /* чуть правее, чем оранжевая */
+  bottom: 0;    /* чуть выше, чем оранжевая */
+  z-index: 2;        /* поверх - БОЛЬШЕ значение = на переднем плане */
+}
+  .header {
+    padding-left: 32px;   /* Адаптивные отступы */
+    padding-right: 32px;  /* Адаптивные отступы */
+    flex-wrap: nowrap; /* Запрещаем перенос элементов */
+  }
+  .header__nav {
+    margin-left: 32px;   /* Адаптивные отступы */
+    margin-right: 16px;  /* Адаптивные отступы */
+    gap: 16px; /* Уменьшаем расстояние между пунктами навигации */
+  }
+  .main__blog-filter {
+    padding-left: 32px;   /* Адаптивные отступы */
+    padding-right: 58px;  /* Адаптивные отступы */
+  }
+  .main__blog-filter-item {
+    padding-left: 0px;   /* Адаптивные отступы */
+    padding-right: 0px;  /* Адаптивные отступы */
+    font-size: 14px; /* Уменьшаем размер шрифта для кнопок фильтра */
+    gap: 8px; /* Расстояние между кнопками */
+  }
+  .main__blog-grid {
+    padding: 0;   /* Адаптивные отступы */
+    margin-left: 32px;   /* Адаптивные отступы */
+    margin-right: 32px;  /* Адаптивные отступы */
+  }
+  .layout, .main__text {
+    padding-left: 32px; /* Отступ слева для экранов 1024px и меньше */
+  }
+  .footer__layout {
+    margin-left: 32px;   /* Адаптивные отступы */
+    margin-right: 32px;  /* Адаптивные отступы */
+  }
+  .main__blog-footer-menu {
+    column-gap: 30px; /* Уменьшаем расстояние между колонками */
+    /*уменьшаем расстояние между строками в колонках*/
+    row-gap: 16px; /* Уменьшаем расстояние между строками */
+    width: 100%; /* Меню занимает всю доступную ширину */
+    margin-bottom: 24px; /* Отступ снизу для разделения от формы подписки */
+  }
+  .main__blog-footer-subscribe-form {
+    height: auto; /* Автоматическая высота формы */
+    padding: 0; /* Отступы внутри формы */
+    width: 450px; /* Форма занимает доступное пространство */
+  }
+  .main__blog-footer-subscribe-input {
+    padding: 8px 0px 0px 16px; /* Отступы внутри поля ввода */
+    height: 48px; /* Фиксированная высота поля ввода */
+    width: 382px; /* Фиксированная ширина поля ввода */
+  }
+  /*Стили основной текста статьи и sidebar*/
+  .main__content {
+    margin-right: 24px; /* Отступ справа между основным текстом и сайдбаром */
+    margin-left: 32px; /* Отступ слева для экранов 1024px и меньше */
+  }
+  .main__blog-article {
+    max-width: 714px; /* Уменьшаем ширину основного текста статьи */
+    width: 100%; /* Ширина статьи занимает всю доступную ширину родительского контейнера */
+  }
+  .sidebar {
+    flex: 0 0 222px; /* Фиксированная ширина сайдбара */
+    width: 222px; /* Уменьшаем ширину сайдбара */
+    margin-right: 32px; /* Отступ справа для сайдбара */
+}
+.blog__support-section {
+  display: none; /* Скрываем блок поддержки на экранах ≤1024px */
+}
+}
+/*---------------------------------------------------------------------------------------------------------*/
+/* iPad mini (768x3551) */
+@media screen and (max-width: 768px) {
+  .main__content {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+  .header {
+    padding-left: 20px;   /* Адаптивные отступы */
+    padding-right: 20px;  /* Адаптивные отступы */
+    flex-wrap: nowrap; /* Запрещаем перенос элементов */
+  }
+  .main__blog-filter {
+    padding-left: 20px;   /* Адаптивные отступы */
+    padding-right: 20px;  /* Адаптивные отступы */
+  }
+  .main__blog-filter-item {
+    padding-left: 0px;   /* Адаптивные отступы */
+    padding-right: 0px;  /* Адаптивные отступы */
+    font-size: 14px; /* Уменьшаем размер шрифта для кнопок фильтра */
+    gap: 8px; /* Расстояние между кнопками */
+  }
+  .layout, .main__text {
+    padding-left: 20px; /* Отступ слева для экранов 1024px и меньше */
+  }
+  .main__blog-grid, .footer__layout {
+    padding-left: 20px;   /* Адаптивные отступы */
+    padding-right: 20px;  /* Адаптивные отступы */
+    flex-wrap: wrap; /* Разрешаем перенос элементов */
+  }
+  .main__blog-articles,  .main__blog-grid {
+    margin: 0; /* Убираем боковые отступы */
+  }
+  .footer__layout {
+    margin: 0; /* Убираем боковые отступы */
+  }
+  .main__blog-footer-menu {
+    column-gap: 30px; /* Уменьшаем расстояние между колонками */
+    /*уменьшаем расстояние между строками в колонках*/
+    row-gap: 16px; /* Уменьшаем расстояние между строками */
+    width: 247px; /* Фиксированная ширина меню */
+    height: 184px; /* Фиксированная высота меню */
+  }
+  .main__blog-footer-subscribe-form {
+    width: 450px; /* Форма занимает доступное пространство */
+    height: 170px; /* Фиксированная высота формы */
+    padding: 0; /* Отступы внутри формы */
+  }
+
+  /* Кнопка-бургер для мобильной навигации */
+  .header__burger {
+    display: block; /* Показываем кнопку-бургер на экранах ≤768px */
+  }
+  .header__button,
+  .header__nav {
+    display: none;  /* Скрываем навигацию и кнопку на мобильных устройствах */
+  }
+  /* Активное состояние - показываем боковую панель */
+  .header__nav.is-open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 260px;
+    background: #fff;
+    box-shadow: 2px 0 16px rgba(0,0,0,0.10);
+    z-index: 50;
+    padding: 48px 24px 24px 24px;
+    transition: transform 0.2s;
+  }
+  .layout__main-sidebar {
+    flex-direction: column; /* Элементы в колонку */
+    gap: 23px; /* Расстояние между основным текстом и сайдбаром */
+  }
+  .sidebar {
+    width: 100%; /* Сайдбар занимает всю доступную ширину */
+    max-width: 728px; /* Максимальная ширина сайдбара */
+    margin: 0 20px 59px 20px; /* Убираем отступы */
+  }
+  .sidebar__wrapper {
+    width: 100%; /* Сайдбар занимает всю доступную ширину */
+    max-width: 728px; /* Максимальная ширина сайдбара */
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Две колонки для блоков сайдбара */
+    gap: 16px; /* Расстояние между блоками сайдбара */
+  }
+  /* Стили для sidebar */
+   /* Изменяем ширину блока "Больше материалов" в сайдбаре */
+  .sidebar__block-more {
+    max-width: 356px; /* Увеличенная ширина для экранов 768px */
+    max-height: 481px; /* Увеличенная высота для экранов 768px */
+    width: 100%; /* Занимает всю доступную ширину */
+    padding: 20px; /* Уменьшаем внутренние отступы */
+  }
+  /* Корректируем изображение внутри блока "Больше материалов" */
+  .sidebar__block-more .sidebar__image {
+    max-width: 257px; /* Ограничиваем ширину изображения */
+    width: 100%; /* Изображение занимает доступную ширину */
+    height: auto; /* Автоматическая высота */
+    margin: 0 auto; /* Центрируем изображение */
+  }
+  /* Увеличиваем ширину кнопки для соответствия блоку */
+  .sidebar__block-more-button {
+    max-width: 310px; /* Увеличенная ширина кнопки (356px - 23px-23px padding) */
+  }
+  .sidebar__blog-more {
+    max-width: 356px !important; /* Увеличиваем максимальную ширину блока "Читать ещё" */
+    max-height: 481px !important; /* Увеличиваем максимальную высоту блока "Читать ещё" */
+  }
+  /*Стили для второго блока sidebar */
+  .sidebar__block-psychologist {
+    max-width: 356px !important; /* Увеличиваем максимальную ширину блока "Наши психологи" */
+    max-height: 481px !important; /* Увеличиваем максимальную высоту блока "Наши психологи" */
+  }
+  .sidebar__block-psychologist-button {
+    max-width: 250px;
+  }
+  /*Стили для третьего блока sidebar*/
+  .sidebar__block-make-happy {
+    max-height: 242px;
+    overflow: hidden;
+  }
+  .sidebar__block-make-happy-image {
+    bottom: -40px;
+  }
+  /* Стили для остальных изображений в сайдбаре (не в блоке "Больше материалов") */
+  .sidebar__wrapper > .sidebar__image {
+    width: 100%; /* Изображение занимает всю доступную ширину */
+    height: auto; /* Автоматическая высота изображения */
+  }
+  .sidebar__block-buy {
+    margin: 0; /* Убираем отступы */
+    max-width: 354px; /* Увеличенная ширина для экранов 768px */
+    width: 100%; /* Занимает всю доступную ширину */
+    height: 246px; /* Автоматическая высота */
+  }
+    /* Оранжевая — левее и ПОЗАДИ (меньше z-index) */
+.sidebar-icon-orange {
+  left: -15px;       /* чуть левее */    
+  bottom: 30px;    /* чуть ниже, чем синяя */
+  z-index: 1;        /* позади - МЕНЬШЕ значение = на заднем плане */
+}
+/* Синяя — справа и ПЕРЕД */
+.sidebar-icon-blue {
+  left: 10px;        /* чуть правее, чем оранжевая */
+  bottom: 0;    /* чуть выше, чем оранжевая */
+  z-index: 2;        /* поверх - БОЛЬШЕ значение = на переднем плане */
+}
+}
+/*Iphone 11 Pro Max (414px) */
+@media screen and (max-width: 415px) {
+  /* Переопределяем grid на одну колонку */
+  .main__blog-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important; /* ОДНА колонка вместо 6 */
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    gap: 16px !important;
+  }
+  /*Стили для списка внутри статьи - главный заголовок*/
+  .main__text {
+    font-size: 32px; /* Фиксированный размер шрифта */
+    line-height: 40px; /* Фиксированная высота строки */
+    padding: 0; /* Убираем отступы */
+  }
+  .main__blog-article-image {
+    width: 100%; /* Картинка занимает всю доступную ширину */
+    max-height: 207px;
+  }
+  .main__blog-article-toc {
+    width: 100%; /* Список занимает всю доступную ширину */
+  }
+  .main__blog-article-text-quote {
+    width: 100%; /* Цитата занимает всю доступную ширину */
+    max-width: 374px;
+  }
+  /* Адаптируем вторую цитату для мобильных устройств */
+  .main__blog-article-text-quote2 {
+    padding: 20px; /* Уменьшаем отступы для мобильных устройств */
+    width: 100%; /* Цитата занимает всю доступную ширину */
+  }
+  .main__blog-article-text-list-wrapper2 {
+    width: 100%; /* Контейнер занимает всю доступную ширину */
+  }
+  /* Переопределяем grid на одну колонку для списка внутри статьи */
+  .main__blog-article-text-list-wrapper3 {
+    grid-template-columns: 1fr; /* ОДНА колонка вместо 2 */
+    display: flex;            /* Используем Flexbox для расположения элементов */
+    flex-direction: column;   /* Элементы в колонку */
+  }
+  /*Переопределяем порядок элементов внутри статьи в следующем порядке: картинка, текст, картинка, текст*/
+    .main__blog-article-image-wrap:nth-child(1) { order: 1; } /*:nth-child(цифра) указывает номер дочернего элемента внутри родительского контейнера.*/
+    .main__blog-article-text-main:nth-child(2)  { order: 2; }
+    .main__blog-article-image-wrap:nth-child(3) { order: 3; }
+    .main__blog-article-text-main:nth-child(4)  { order: 4; }
+  /* Добавляем горизонтальный скролл для фильтров */
+  .main__blog-filter {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch; /* плавность на iOS */
+    width: 100%;
+    /* по желанию, чтобы скроллбар был снизу */
+    padding-bottom: 16px;  /* Отступ снизу для скроллбара */
+  }
+  .main__blog-filter-item {
+    flex-wrap: nowrap;        /* не переносить кнопки на новую строку */
+    min-width: 600px;         /* Чтобы элементы не сжимались и вылезали за пределы */
+    width: max-content;       /* Делает ul шире контейнера если нужно */
+    display: flex;          /* Выстраиваем элементы в строку */
+    gap: 8px; /* Расстояние между кнопками */
+  }
+  .main__blog-footer-menu {
+    width: 375px; /* Фиксированная ширина меню */
+    /*Увеличиваем расстояние между колонками*/
+    column-gap: 158px; /* Расстояние между колонками */
+  }
+  .main__blog-footer-menu-item {
+    font-size: 16px; /* Фиксированный размер шрифта */
+  }
+  .main__blog-footer-subscribe-form {
+    width: 100%; /* Форма занимает всю доступную ширину */
+    height: auto; /* Автоматическая высота формы */
+    padding-top: 23px; /* Отступы внутри формы */
+  }
+  .main__blog-footer-subscribe-label {
+    font-size: 18px; /* Фиксированный размер шрифта */
+  }
+  .footer__meta {
+    flex-direction: column; /* Элементы в колонку */
+    align-items: flex-start; /* Выравнивание по левому краю */
+    font-size: 14px !important;
+    margin-left: 20px !important;   /* Адаптивные отступы */
+    padding-bottom: 37px !important; /* Адаптивные отступы */
+    row-gap: 27px; /* Расстояние между элементами в колонке */
+  }
+  .footer__meta-text, .footer__meta-link {
+    font-size: 14px !important; /* Фиксированный размер шрифта */
+  }
+  /*Стили для sidebar*/
+   .sidebar {
+    width: 100%; /* Сайдбар занимает всю доступную ширину */
+    max-width: 728px; /* Максимальная ширина сайдбара */
+    margin: 0 20px 59px 20px; /* Убираем отступы */
+    gap: 24px;
+  }
+  .sidebar__wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%; /* Сайдбар занимает всю доступную ширину */
+    max-width: 374px; /* Максимальная ширина сайдбара */
+    gap: 16px; /* Расстояние между блоками сайдбара */
+    margin: 0;
+    padding: 0;
+  }
+  .sidebar__block-more, .sidebar__block-psychologist, .sidebar__block-buy {
+    width: 100%;
+    max-width: 374px !important;
+  }
+  .sidebar__block-more,
+  .sidebar__block-psychologist  {
+    margin: 0;
+}
+.sidebar__block-buy {
+  margin-bottom: 127px;
+}
+}
+/*Медиа-запросы* для iPhone SE (320px)*/
+@media screen and (max-width: 320px) {
+  .main__text {
+    font-size: 24px; /* Фиксированный размер шрифта */
+    line-height: 32px; /* Фиксированная высота строки */
+    padding: 0; /* Убираем отступы */
+
+  }
+  .main__blog-footer-menu {
+    width: 288px; /* Фиксированная ширина меню */
+    /*Увеличиваем расстояние между колонками*/
+    column-gap: 71px; /* Расстояние между колонками */
+  }
+  .main__blog-article-image {
+    width: 100%; /* Картинка занимает всю доступную ширину */
+    max-height: 160px;  /* Ограничиваем максимальную высоту изображения */
+  }
+  .main__blog-footer-subscribe-form {
+    width: 288px; /* Форма занимает всю доступную ширину */
+  }
+  .main__blog-article-text-quote-content, .main__blog-article-text-quote2 {
+    padding: 0;
+  }
+  /*Доделать сайдбар 30.12.2025*/
+  .sidebar__block-buy {
+  margin-bottom: 60px;  /* уменьшаем нижний отступ */
+  padding: 16px;    /* Уменьшаем внутренние отступы */
+}
+.sidebar__block-more, .sidebar__block-psychologist, .sidebar__block-buy, .sidebar__block-make-happy {
+    width: 100%;
+    max-width: 288px !important;
+  }
+}
